@@ -32,9 +32,11 @@ The tutorial will ask you to download a template. For example, we will be gettin
 
 # Testing your project
 After you've finished part of your Scratch project, compile it by pressing the arrow on the top right.
+
 <img width="357" height="282" alt="image" src="https://github.com/user-attachments/assets/241fb8bd-6ef5-437c-81cb-715c184d7edf" />
 
 It will tell you where the project is located. Then, in Scratch, open it:
+
 <img width="237" height="195" alt="image" src="https://github.com/user-attachments/assets/72d6444d-81d4-4d99-8196-9ff354600a22" />
 
 
