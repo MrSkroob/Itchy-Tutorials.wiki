@@ -88,6 +88,7 @@ event control_start_as_clone() {
     // don't forget to clean up the clone so we don't use up resources!
     control_delete_this_clone();
 }
+```
 
 ## Basket.itch
 Now we finally code the player! You're nearly done. 
@@ -97,7 +98,6 @@ We define our variable...
 // perhaps we can change this for difficulty? Faster = easier, slower = harder.
 number speed;
 ```
-
 ### Movement
 You can change "a" to "left arrow" and "d" to "right arrow" if you prefer those controls.
 ```
