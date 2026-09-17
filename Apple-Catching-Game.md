@@ -116,7 +116,7 @@ event event_whenbroadcastreceived(@message("start")) {
 }
 ```
 ### Game over
-To keep it simple, we'll just use the `looks_say` block to tell the user the score. 
+To keep it simple, we'll just use the `looks_say` block to tell the user the score. Insert this under the movement code you've already written:
 ```
 event event_whenbroadcastreceived(@message("game over")) {
     looks_say(operator_join(operator_join("Game over!", " Your score is: "), score));
