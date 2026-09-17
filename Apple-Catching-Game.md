@@ -1,5 +1,5 @@
 # Getting the files
-I'm expecting you to have already read the [Getting Started Tutorial](https://github.com/MrSkroob/Itchy-Tutorials/wiki/Getting-Started). You can get the files for this tutorial here: https://github.com/MrSkroob/Itchy-Tutorials/blob/main/Balloon-Catching-Game/Template.zip
+I'm expecting you to have already read the [Getting Started Tutorial](https://github.com/MrSkroob/Itchy-Tutorials/wiki/Getting-Started). You can get the files for this tutorial here: https://github.com/MrSkroob/Itchy-Tutorials/blob/main/Apple-Catching-Game/Template.zip
 
 # What you'll be making
 You'll be making a simple apple catching game. It may seem straightforward to you, but the point of this is to get you familiar with the tools and language. 
