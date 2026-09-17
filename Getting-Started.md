@@ -31,6 +31,8 @@ The tutorial will ask you to download a template. For example, we will be gettin
 
 
 # Testing your project
+**Important: make sure you've completed the tutorial first!**
+
 After you've finished part of your Scratch project, compile it by pressing the arrow on the top right.
 
 <img width="357" height="282" alt="image" src="https://github.com/user-attachments/assets/241fb8bd-6ef5-437c-81cb-715c184d7edf" />
