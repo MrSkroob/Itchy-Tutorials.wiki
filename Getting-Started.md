@@ -16,9 +16,9 @@ You will not need to install the stand-alone compiler.
 7. Recall where you installed `Itchy-LSP-2022.0.0-dev.vsix`. Double click on it.
 
 # Getting the template
-The tutorial will ask you to download a template. For example, we will be getting the `Balloon-Catching-Game` template. 
+The tutorial will ask you to download a template. For example, we will be getting the `Apple-Catching-Game` template. 
 1. Go to: https://github.com/MrSkroob/Itchy-Tutorials/tree/main
-2. Open `Balloon-Catching-Game`
+2. Open `Apple-Catching-Game`
 3. Click on `Template.zip`
 4. Download it!
 <img width="1242" height="326" alt="image" src="https://github.com/user-attachments/assets/446b4648-b420-4135-b6d0-22a77a323c4f" />
