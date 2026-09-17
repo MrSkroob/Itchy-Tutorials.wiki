@@ -100,7 +100,8 @@ We define our variable...
 number speed;
 ```
 ### Movement
-You can change "a" to "left arrow" and "d" to "right arrow" if you prefer those controls.
+Then add controls...
+You can change "a" to "left arrow" and "d" to "right arrow" if you prefer using those instead.
 ```
 event event_whenbroadcastreceived(@message("start")) {
     motion_gotoxy(0, MIN_Y + 50); // start position. centre of the screen and slightly above the bottom.
