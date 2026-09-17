@@ -53,6 +53,7 @@ event event_whenbroadcastreceived(@message("start")) {
 ```
 
 ### Falling apple
+Stay in `apple.itch`. Insert this code beneath:
 ```
 event control_start_as_clone() {
     /*
