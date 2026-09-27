@@ -154,6 +154,17 @@ define getLevelThreshold(level: number) -> number {
 }
 ```
 
+<br />
+THIS SPACE IS LEFT INTENTIONALLY BLANK
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+
 Next, we need to actually increase the number of `lives` if this apple is touched:
 
 ```
