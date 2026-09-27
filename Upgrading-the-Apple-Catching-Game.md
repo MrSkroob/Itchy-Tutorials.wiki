@@ -40,7 +40,7 @@ This basically means "score 3 points before increasing to the next level". 1 is 
 > Note that 1 is not apples/second. You could probably figure out what the frequency is from reading the code in `Apple.itch`
 
 The issue is, doing this for every single difficulty is going to get tiring real quick. We can make it less tedious (and more readable) by defining a procedure. 
-> A procedure is similar to a function but does not return anything. We will talk about returns later.
+> A procedure is similar to a function but does not return anything. There will be a note on returns later.
 
 Our procedure will look like this:
 ```
@@ -64,6 +64,7 @@ addLevel(12, 3);
 Do this for as many levels as you want.
 
 # Apple.itch
+## Increasing the difficulty
 Now, let's actually make the game harder as you level up.
 
 We're defining another function:
@@ -109,5 +110,94 @@ event event_whenbroadcastreceived(@message("start")) {
         control_wait(operator_random(1, 10) / getFrequency(level));
         control_create_clone_of("_myself_");
     }
+}
+```
+
+Now, more apples will drop as you play.
+
+## Adding more apple types.
+Declare a variable at the top of `Apple.itch`
+```
+string appleType;
+```
+
+Add this code anywhere in the file:
+```
+event control_start_as_clone() {
+    if operator_random(1, 5) == 1 {
+        appleType = "health";
+    }
+    else {
+        appleType = "normal";
+    }
+
+    if appleType == "health" {
+        forever {
+            looks_changeeffectby(10, "color");
+        }
+    }
+    if appleType == "normal" {
+
+    }
+}
+```
+
+Now, 1 in 5 apples are declared to be `health` apples, and they will change colours like a rainbow.
+
+Create another function. It will look very similar to `getFrequency`:
+```
+define getLevelThreshold(level: number) -> number {
+    if level > data_lengthoflist(levels) {
+        return levels[data_lengthoflist(levels)];
+    }
+    return levels[level];
+}
+```
+
+Next, we need to actually increase the number of `lives` if this apple is touched:
+
+```
+event control_start_as_clone() {
+    motion_sety(MAX_Y);
+    motion_setx(operator_random(MAX_X, MIN_X));
+    looks_show();
+
+    while (not sensing_touchingobject(@sprite("Basket"))) and motion_yposition() > (MIN_Y + 20) {
+        motion_changeyby(-5);
+    } 
+
+    if sensing_touchingobject(@sprite("Basket")) {
+        score += 1;
+        if appleType == @message("health") and lives < 3 {
+            lives += 1;
+            event_broadcast(@message("health up"));
+        }
+        if score > getLevelThreshold(level) {
+            level += 1;
+            event_broadcast(@message("level change"));
+        } 
+    } else {
+        lives -= 1;
+        if lives == 0 {
+            event_broadcast(@message("game over"));
+        }
+    }
+
+    control_delete_this_clone();
+}
+```
+
+This code will increase the lives (if we're less than 3) and increases the level if we have the minimum required score. 
+
+# Basket.itch
+We need to tell the user that something has actually happened. The code additional code is pretty simple:
+```
+event event_whenbroadcastreceived(@message("level change")) {
+    looks_sayforsecs("Level up!", 2);
+}
+
+
+event event_whenbroadcastreceived(@message("health up")) {
+    looks_sayforsecs("Health up!", 2);
 }
 ```
