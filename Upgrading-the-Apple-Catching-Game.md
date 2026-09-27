@@ -116,7 +116,8 @@ event event_whenbroadcastreceived(@message("start")) {
 Now, more apples will drop as you play.
 <br />
 <br />
-## Adding more apple types.
+<br />
+## Adding more apple types
 Declare a variable at the top of `Apple.itch`
 ```
 string appleType;
