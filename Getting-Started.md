@@ -7,7 +7,7 @@ You will not need to install the stand-alone compiler.
 2. Navigate to the releases page. If you can't find it, go to the latest release found here: https://github.com/MrSkroob/Itchy-LSP/releases
 3. Download `Itchy-LSP-2022.0.0-dev.vsix`. **Make sure you remember where to find it.**
 4. Open VSCode. 
-5. Navigate to the extensions page. You can also open it by holding in this order: `ctrl,shift,x` and click on the dots on the top right:
+5. Navigate to the extensions page. You can also open it by holding the keys in this order: `ctrl,shift,x` and click on the dots on the top right:
 <img width="435" height="562" alt="image" src="https://github.com/user-attachments/assets/962fa110-6232-4bd4-b41d-07e26bf62b50" />
 
 6. Click on `Install from VISIX...`
