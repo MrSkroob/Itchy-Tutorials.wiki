@@ -10,7 +10,7 @@ You will not need to install the stand-alone compiler.
 5. Navigate to the extensions page. You can also open it by holding the keys in this order: `ctrl,shift,x` and click on the dots on the top right:
 <img width="435" height="562" alt="image" src="https://github.com/user-attachments/assets/962fa110-6232-4bd4-b41d-07e26bf62b50" />
 
-6. Click on `Install from VISIX...`
+6. Click on `Install from VSIX...`
 <img width="672" height="362" alt="image" src="https://github.com/user-attachments/assets/a733f931-1d76-439d-88b1-9ee072c29d76" />
 
 7. Recall where you installed `Itchy-LSP-2022.0.0-dev.vsix`. Double click on it.
