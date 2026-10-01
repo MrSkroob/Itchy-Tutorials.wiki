@@ -4,7 +4,7 @@ VSCode is required for all tutorials. If you do not have it installed, follow th
 # Installing Itchy
 You will not need to install the stand-alone compiler. 
 1. Find the repository here: https://github.com/MrSkroob/Itchy-LSP
-2. Navigate to the releases page. If you can't find it, go to the latest release found here: https://github.com/MrSkroob/Itchy-LSP/releases/tag/v0.7.1
+2. Navigate to the releases page. If you can't find it, go to the latest release found here: https://github.com/MrSkroob/Itchy-LSP/releases
 3. Download `Itchy-LSP-2022.0.0-dev.vsix`. **Make sure you remember where to find it.**
 4. Open VSCode. 
 5. Navigate to the extensions page. You can also open it by holding in this order: `ctrl,shift,x` and click on the dots on the top right:
