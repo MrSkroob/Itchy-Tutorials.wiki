@@ -1,6 +1,13 @@
 # Installing VSCode
 VSCode is required for all tutorials. If you do not have it installed, follow the instructions here: https://code.visualstudio.com/docs/getstarted/overview#_install-vs-code
 
+# Installing Python
+Itchy requires Python to function. As of the time this was written, Python 3.10+ is expected to be installed. Please follow the instructions here: https://code.visualstudio.com/docs/python/python-tutorial#_install-a-python-interpreter
+
+If you have multiple Python versions, please select manually update the interpreter selection via the settings:
+<img width="839" height="217" alt="image" src="https://github.com/user-attachments/assets/a51c31aa-c0b4-4d26-a3a6-1be59d595491" />
+
+
 # Installing Itchy
 You will not need to install the stand-alone compiler. 
 1. Find the repository here: https://github.com/MrSkroob/Itchy-LSP
