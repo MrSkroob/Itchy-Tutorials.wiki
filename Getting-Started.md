@@ -5,7 +5,7 @@ VSCode is required for all tutorials. If you do not have it installed, follow th
 Itchy requires Python to function. As of the time this was written, Python 3.10+ is expected to be installed. Please follow the instructions here: https://code.visualstudio.com/docs/python/python-tutorial#_install-a-python-interpreter
 
 If you have multiple Python versions, please select manually update the interpreter selection via the settings:
-<img width="839" height="217" alt="image" src="https://github.com/user-attachments/assets/a51c31aa-c0b4-4d26-a3a6-1be59d595491" />
+<img width="845" height="232" alt="image" src="https://github.com/user-attachments/assets/23011a5e-d60e-47d4-aa2b-9d8194a5acb8" />
 
 
 # Installing Itchy
