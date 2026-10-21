@@ -1,6 +1,4 @@
-# Snake: Part One — Drawing the Grid and Moving a Square
-
-I'm expecting you to have already followed the [Getting Started Tutorial](https://github.com/MrSkroob/Itchy-Tutorials/wiki/Getting-Started). If you've made the apple-catching game too, some of this should look familiar!
+You know the drill.
 
 Download the [Snake template](https://github.com/MrSkroob/Itchy-Tutorials/blob/main/Snake/Template.zip), extract it, and open the extracted folder in VS Code.
 
