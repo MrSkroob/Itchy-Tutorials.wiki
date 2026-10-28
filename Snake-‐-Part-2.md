@@ -440,6 +440,4 @@ For this starting layout, use a whole number from **1 to `MAX_X + 1`**. With our
 
 This value stays fixed while the game runs. Changing it here chooses the starting length for the next time you click the green flag.
 
-# Try it out
-
-Let's try it out!
+# Go test it out!
