@@ -228,49 +228,24 @@ Finally, add this event:
 
 ```text
 event event_whenbroadcastreceived(@message("start")) {
-    looks_hide();
-
     head_x = 0;
     head_y = 0;
-    snake_length = 5;
-    move_delay = 0.3;
-
-    x_direction = 1;
+    x_direction = 0;
     y_direction = 0;
-    direction_queued = "right";
-
-    head_pointer = snake_length;
-    tail_pointer = 0;
-
-    data_deletealloflist(snake_part_locations);
-
-    for i = 0, snake_length + 1, 1 {
-        data_addtolist(head_x + i - snake_length, snake_part_locations);
-        data_addtolist(head_y, snake_part_locations);
-    }
-
-    tail_x = head_x - snake_length;
+    direction_queued = "left";
+    tail_x = head_x;
     tail_y = head_y;
-
-    event_broadcastandwait(@message("draw starting snake"));
-    event_broadcast(@message("controls"));
-
-    forever {
-        control_wait(move_delay);
-        update_direction();
-
-        if not (head_x + x_direction < -MAX_X
-            or head_x + x_direction > MAX_X
-            or head_y + y_direction < -MAX_Y
-            or head_y + y_direction > MAX_Y) {
-
-            head_x += x_direction;
-            head_y += y_direction;
-
-            enqueue();
-            event_broadcastandwait(@message("render"));
-        }
+    move_delay = 0.3;
+    head_pointer = -1;
+    tail_pointer = 0;
+    snake_length = 5;
+    data_deletealloflist(snake_part_locations);
+    for i = 0, snake_length + 1, 1 {
+        data_addtolist(0, snake_part_locations);
+        data_addtolist(0, snake_part_locations);
     }
+
+    event_broadcast(@message("controls"))
 }
 ```
 
@@ -293,9 +268,33 @@ For `snake_length = 5`, our initial queue looks like this:
 
 That's why `head_pointer` starts at `snake_length`: the last slot contains the head. `tail_pointer` starts at 0, which is our extra position.
 
-We're filling the body with distinct positions so all five squares can be drawn immediately.
-
 ### Moving one step
+
+```
+event event_whenbroadcastreceived(@message("controls"))() {
+    forever {
+        if direction_queued == "left" and x_direction == 0 {
+            x_direction = -1;
+            y_direction = 0;
+        } elseif direction_queued == "right" and x_direction == 0 {
+            x_direction = 1;
+            y_direction = 0;
+        } elseif direction_queued == "up" and y_direction == 0 {
+            y_direction = 1;
+            x_direction = 0;
+        } elseif direction_queued == "down" and y_direction == 0 {
+            y_direction = -1;
+            x_direction = 0;
+        }
+
+        head_x += x_direction;
+        head_y += y_direction;
+        enqueue();
+        event_broadcastandwait(@message("render"));
+        control_wait(move_delay);
+    }
+}
+```
 
 Each time around the movement loop, we:
 
