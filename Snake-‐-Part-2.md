@@ -273,19 +273,7 @@ That's why `head_pointer` starts at `snake_length`: the last slot contains the h
 ```
 event event_whenbroadcastreceived(@message("controls"))() {
     forever {
-        if direction_queued == "left" and x_direction == 0 {
-            x_direction = -1;
-            y_direction = 0;
-        } elseif direction_queued == "right" and x_direction == 0 {
-            x_direction = 1;
-            y_direction = 0;
-        } elseif direction_queued == "up" and y_direction == 0 {
-            y_direction = 1;
-            x_direction = 0;
-        } elseif direction_queued == "down" and y_direction == 0 {
-            y_direction = -1;
-            x_direction = 0;
-        }
+        update_direction();
 
         head_x += x_direction;
         head_y += y_direction;
