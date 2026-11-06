@@ -9,7 +9,7 @@ We'll keep drawing the green head and following it with a grey square to erase t
 
 # What we'll learn
 
-Checking coordinate pairs, choosing a valid random position, and inserting items into a circular queue while keeping its pointers in the right places.
+Not many new concepts this time; we're finishing what we've started.
 
 # Apple.itch
 
