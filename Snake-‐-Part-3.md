@@ -146,7 +146,6 @@ Add these declarations alongside your other variables:
 ```text
 number local_x;
 number local_y;
-bool ate_apple;
 ```
 
 `local_x` and `local_y` temporarily remember a pair while we insert more items into the list. `ate_apple` tells us whether this movement step needs a replacement apple.
@@ -196,16 +195,36 @@ Add this function below `resize`:
 
 ```text
 define warp touching() {
-    ate_apple = false;
+    for i = 0, snake_length, 1 {     
+        normalise_pointer(i);   
 
-    if apple_location[1] != "" {
-        if (head_x == apple_location[1]
-            and head_y == apple_location[2]) {
+        // touching apple?
+        if apple_location[1] != "" {
+            if (snake_part_locations[x_pointer] == apple_location[1] 
+                and snake_part_locations[y_pointer] == apple_location[2]) {
+                move_delay = (0.3 / (snake_length / 2)) + 0.05;
+                event_broadcast(@message("spawn"));
+                resize();
+                return;
+            }
+        }
+        
+        if i != head_pointer {
+            if (snake_part_locations[x_pointer] == head_x 
+                and snake_part_locations[y_pointer] == head_y) {
+                event_broadcastandwait(@message("render"));
+                event_broadcast(@message("lose"));
+                return;
+            }
 
-            resize();
-            ate_apple = true;
-            apple_location[1] = "";
-            apple_location[2] = "";
+            if (head_x < -MAX_X 
+                or head_x > MAX_X
+                or head_y < -MAX_Y
+                or head_y > MAX_Y) {
+                event_broadcastandwait(@message("render"));
+                event_broadcast(@message("lose"));
+                return;
+            }
         }
     }
 }
@@ -235,7 +254,6 @@ event event_whenbroadcastreceived(@message("start")) {
     head_pointer = -1;
     tail_pointer = 0;
     snake_length = 5;
-    ate_apple = false;
 
     data_deletealloflist(snake_part_locations);
     for i = 0, snake_length + 1, 1 {
@@ -270,10 +288,6 @@ event event_whenbroadcastreceived(@message("controls")) {
         touching();
         enqueue();
 
-        if ate_apple {
-            event_broadcastandwait(@message("spawn"));
-        }
-
         event_broadcastandwait(@message("render"));
         control_wait(move_delay);
     }
@@ -281,17 +295,6 @@ event event_whenbroadcastreceived(@message("controls")) {
 ```
 
 There should be two handlers for `"controls"`: one reads the keyboard, and this one moves the snake. Both start when we broadcast the message.
-
-> The event header has one pair of parentheses around its argument. Remove the extra `()` if you copied the movement header from Part Two's current wiki snippet.
-
-The order here matters:
-
-1. Move the head to its next grid position.
-2. Check for an apple and enlarge the queue if we ate it.
-3. Record the head using the queue's updated size.
-4. Choose a replacement apple, if needed.
-5. Draw the changes.
-
 Growing **before** `enqueue` makes the grey square repeat its previous position on that step, so the visible body gains a square immediately.
 
 Spawning **after** `enqueue` means the new head position is already in the list when the Apple sprite checks it. We use `event_broadcastandwait` so the movement script can't change the queue halfway through that check.
@@ -344,8 +347,8 @@ Replace `render` with:
 
 ```text
 define warp render() {
-    draw_snake();
     draw_apple();
+    draw_snake();
 }
 ```
 
@@ -358,25 +361,3 @@ When an apple is eaten, the new head paints that cell green. Its red pen mark is
 Remove `draw_starting_snake` and its `"draw starting snake"` receiver if they're still in your renderer. The current GitHub startup uses overlapping positions at `(0, 0)`, so we let its body unfold as it moves.
 
 # Go test it out!
-
-Save your files, compile the whole project, and open it in Scratch.
-
-1. Click the green flag. A red apple should appear while the snake begins moving left.
-2. Steer towards the apple. Its position should line up with the grid.
-3. Eat it. The old red square should become the green head, and the snake should gain one square.
-4. Keep moving. The grey square should follow the longer route, preserving the new length.
-5. Check the next apple appears on an empty cell.
-6. Eat several apples and try turning between them.
-7. Click the green flag again. The length should reset to 5 and a fresh apple should appear.
-
-For a repeatable first test, temporarily replace the `spawn(...)` call in the Apple's `"spawn"` receiver with:
-
-```text
-spawn(-7, 0);
-```
-
-With the default five-square startup, the snake will reach that first apple by travelling straight left. This also exercises growth when the queue wraps around. After eating, that same location is occupied, so the spawn function will pick another candidate. Restore the random starting coordinates afterwards.
-
-You can show the `snake_length` monitor in Scratch to check that each apple adds exactly 1. The position list should always contain `2 * (snake_length + 1)` items.
-
-This part adds apples and growth to Part Two's movement. Keep your test routes inside the board and give the body room to turn; wall and self-collision rules are a separate addition.
