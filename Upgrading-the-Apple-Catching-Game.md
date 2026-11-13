@@ -56,6 +56,8 @@ Now, we can just do:
 
 
 ```
+level = 1;
+
 addLevel(3, 1);
 addLevel(6, 2);
 addLevel(12, 3);
